@@ -17,6 +17,14 @@ export default {
       return env.TOWN.get(id).fetch(request);
     }
     return new Response('Not found', { status: 404 });
+  },
+
+  // once a day: read one row from the Supabase database so the free project never counts as inactive (it pauses after 7 quiet days)
+  async scheduled(event, env, ctx) {
+    if (!env.SUPABASE_URL || !env.SUPABASE_KEY) return;
+    const url = env.SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/game_docs?select=path&limit=1';
+    const r = await fetch(url, { headers: { apikey: env.SUPABASE_KEY } });
+    console.log('Supabase keep-awake ping:', r.status);
   }
 };
 
