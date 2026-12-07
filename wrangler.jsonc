@@ -5,6 +5,11 @@
   "durable_objects": {
     "bindings": [{ "name": "TOWN", "class_name": "Town" }]
   },
+  "triggers": { "crons": ["17 3 * * *"] },
+  "vars": {
+    "SUPABASE_URL": "https://axsbwftpuaaumpcybxrz.supabase.co",
+    "SUPABASE_KEY": "sb_publishable_oUNrgcrZ6lQd8bdM_La5GA_EhVC0YWX"
+  },
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["Town"] }
   ]
